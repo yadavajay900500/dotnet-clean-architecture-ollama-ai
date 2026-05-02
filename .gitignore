@@ -1,0 +1,289 @@
+# =============================================================================
+#  .gitignore — .NET Core 10 | Minimal API | Clean Architecture
+#  Covers: .NET build artefacts, IDEs, Docker, secrets, AI/Ollama, test output
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. .NET BUILD OUTPUT
+# -----------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet packages (restored by dotnet restore — never committed)
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!**/packages/repositories.config
+
+# NuGet lock files (commit only if you explicitly pin transitive deps)
+# package.lock.json
+
+# MSBuild / Roslyn generated
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Publish output
+[Pp]ublish/
+[Pp]ublish[Oo]ut/
+**/publish/
+
+# -----------------------------------------------------------------------------
+# 2. .NET RUNTIME & FRAMEWORK
+# -----------------------------------------------------------------------------
+# ASP.NET Core Data Protection keys (machine-specific)
+**/DataProtection-Keys/
+
+# dotnet tool manifests (commit .config/dotnet-tools.json but not the tools themselves)
+.dotnet/
+
+# Entity Framework Core migrations snapshots are COMMITTED intentionally.
+# Only ignore the auto-generated design-time files if you don't use them:
+# **/Migrations/*Designer.cs
+
+# dotnet-ef bundle output
+efbundle
+efbundle.exe
+
+# -----------------------------------------------------------------------------
+# 3. SECRETS & ENVIRONMENT CONFIGURATION  ⚠️  CRITICAL — NEVER COMMIT SECRETS
+# -----------------------------------------------------------------------------
+# Local overrides — safe pattern: appsettings.json is committed (no secrets),
+# appsettings.*.json overrides for each environment are NOT committed.
+appsettings.Development.json
+appsettings.Staging.json
+appsettings.Production.json
+appsettings.Local.json
+appsettings.*.local.json
+
+# .NET Secret Manager store (dev-only, machine-local)
+secrets.json
+**/secrets.json
+
+# .env files (Docker Compose / local environment variables)
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Azure / AWS / GCP credential files
+.azure/
+.aws/
+*credentials*
+*serviceAccountKey*.json
+
+# PFX / PEM / Key files
+*.pfx
+*.pem
+*.key
+*.p12
+*.cer
+*.crt
+
+# JWT signing keys
+jwt_private.key
+jwt_public.key
+
+# -----------------------------------------------------------------------------
+# 4. IDE & EDITOR FILES
+# -----------------------------------------------------------------------------
+
+## Visual Studio
+.vs/
+*.rsuser
+*.vbw
+*.aps
+_UpgradeReport_Files/
+Backup*/
+UpgradeLog*.htm
+UpgradeLog*.XML
+[Dd]ebug/
+[Rr]elease/
+
+## JetBrains Rider
+.idea/
+*.sln.iml
+
+## VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+
+## Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+## Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## Linux
+*~
+
+# -----------------------------------------------------------------------------
+# 5. TEST OUTPUT & COVERAGE
+# -----------------------------------------------------------------------------
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResults/
+coverage/
+coverage-report/
+*.coverage
+*.coveragexml
+*.cobertura.xml
+*.trx
+*.testlog
+BenchmarkDotNet.Artifacts/
+
+# -----------------------------------------------------------------------------
+# 6. DOCKER
+# -----------------------------------------------------------------------------
+# Ignore locally built images / layer cache metadata — not the Dockerfile itself
+.dockerignore.local
+docker-compose.override.yml
+docker-compose.*.local.yml
+
+# Compose environment overrides with real secrets
+docker-compose.prod.yml
+docker-compose.staging.yml
+
+# -----------------------------------------------------------------------------
+# 7. AI & OLLAMA
+# -----------------------------------------------------------------------------
+# Ollama model blobs (can be gigabytes — pulled on demand via `ollama pull`)
+.ollama/
+ollama_data/
+models/
+*.gguf
+*.ggml
+*.bin
+
+# Local AI inference cache / embeddings cache
+embeddings_cache/
+vector_store/
+*.faiss
+*.index
+
+# API response fixtures cached locally during development
+ai_fixtures/
+*_response_cache.json
+
+# -----------------------------------------------------------------------------
+# 8. DATABASE & MIGRATIONS RUNTIME FILES
+# -----------------------------------------------------------------------------
+# SQLite local dev databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# SQL Server LocalDB
+*.mdf
+*.ldf
+*.ndf
+
+# PostgreSQL dump files
+*.sql.gz
+*.dump
+
+# Redis dump
+dump.rdb
+
+# -----------------------------------------------------------------------------
+# 9. LOGGING & DIAGNOSTICS
+# -----------------------------------------------------------------------------
+*.log
+*.log.*
+nlog.config.local
+serilog*.json.local
+logs/
+LogFiles/
+
+# Seq / Elastic APM local config with credentials
+seq.json
+apm.json
+
+# -----------------------------------------------------------------------------
+# 10. NODE / FRONTEND (if Minimal API serves a SPA or uses npm for tooling)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+dist/
+wwwroot/dist/
+wwwroot/lib/       # Restored via libman — do not commit
+.parcel-cache/
+.next/
+.nuxt/
+
+# -----------------------------------------------------------------------------
+# 11. CERTIFICATES (development HTTPS)
+# -----------------------------------------------------------------------------
+# ASP.NET Core dev cert (generated by dotnet dev-certs — machine-specific)
+localhost.pfx
+aspnetapp.pfx
+https/
+
+# -----------------------------------------------------------------------------
+# 12. MISCELLANEOUS
+# -----------------------------------------------------------------------------
+# Backup files created by editors
+*.bak
+*.orig
+*.tmp
+*.swp
+*.*~
+
+# Benchmark / profiling output
+*.etl
+*.diagsession
+*.dmp
+
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# NDepend
+.ndepend
+.ndepend_history
+NDependOut/
+
+# SonarQube
+.sonarqube/
+.sonar/
+
+# Terraform (if you manage Monster infra as code)
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!*.tfvars.example
+
+# Ansible vault password files
+.vault_pass
+vault_password_file
